@@ -32,3 +32,11 @@ walkdir = "2"
 [[bench]]
 name = "aoc"
 harness = false
+
+[lints.clippy]
+all = { level = "deny", priority = -1 }
+pedantic = { level = "deny", priority = -1 }
+map_unwrap_or = "allow"
+
+[lints.rustdoc]
+all = { level = "deny", priority = -1 }

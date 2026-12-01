@@ -17,10 +17,15 @@ fn solve_machine(machine: &Machine) -> u64 {
         let mut state = vec![false; machine.lights.len()];
         let mut presses = 0;
 
-        for button_index in 0..machine.buttons.len() {
+        for (button_index, buttons) in machine
+            .buttons
+            .iter()
+            .enumerate()
+            .take(machine.buttons.len())
+        {
             if (mask >> button_index) & 1 == 1 {
                 presses += 1;
-                for &light_index in &machine.buttons[button_index] {
+                for &light_index in buttons {
                     let index = usize::try_from(light_index).unwrap();
                     state[index] = !state[index];
                 }

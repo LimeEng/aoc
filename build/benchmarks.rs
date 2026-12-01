@@ -18,5 +18,5 @@ fn generate_benchmarks(benchmarks: &[PuzzleId]) -> String {
         .collect::<Vec<_>>()
         .join("\n");
 
-    format!("fn generated_benchmarks(c: &mut Criterion) {{\n{calls}\n}}",)
+    format!("fn generated_benchmarks(c: &mut Criterion) {{\n{calls}\n}}")
 }

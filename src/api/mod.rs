@@ -139,8 +139,8 @@ fn user_agent() -> String {
     let repo = env!("CARGO_PKG_REPOSITORY");
     let version = env!("CARGO_PKG_VERSION");
 
-    assert!(!repo.is_empty());
-    assert!(!version.is_empty());
+    assert_ne!(repo, "");
+    assert_ne!(version, "");
 
     format!("{repo}@{version} (contact: {EMAIL})")
 }
