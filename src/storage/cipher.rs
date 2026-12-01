@@ -1,6 +1,6 @@
 use aes_gcm_siv::{
     Aes256GcmSiv, Error, KeyInit, Nonce,
-    aead::{Aead, OsRng, generic_array::GenericArray, rand_core::RngCore},
+    aead::{Aead, Generate},
 };
 use blake3::Hasher;
 
@@ -18,11 +18,8 @@ pub struct SaltedKey {
 impl SaltedKey {
     #[must_use]
     pub fn new(password: &str) -> Self {
-        let mut salt = [0u8; SALT_LENGTH];
-        OsRng.fill_bytes(&mut salt);
-
-        let mut nonce = [0u8; NONCE_LENGTH];
-        OsRng.fill_bytes(&mut nonce);
+        let salt = <[u8; SALT_LENGTH]>::generate();
+        let nonce = <[u8; NONCE_LENGTH]>::generate();
 
         let key = Self::derive_key(password.as_bytes(), &salt);
         Self { key, salt, nonce }
@@ -55,8 +52,9 @@ impl SaltedKey {
     }
 
     pub fn encrypt(&self, input: &[u8]) -> Result<Vec<u8>, Error> {
-        let cipher = Aes256GcmSiv::new(GenericArray::from_slice(&self.key));
-        let cipher_text = cipher.encrypt(Nonce::from_slice(&self.nonce), input)?;
+        let cipher = Aes256GcmSiv::new((&self.key).into());
+        let nonce = Nonce::from(self.nonce);
+        let cipher_text = cipher.encrypt(&nonce, input)?;
 
         Ok(self
             .salt
@@ -70,9 +68,10 @@ impl SaltedKey {
     pub fn decrypt(&self, input: &[u8]) -> Result<Vec<u8>, Error> {
         let cipher_text = &input[SALT_LENGTH + NONCE_LENGTH..];
 
-        let cipher = Aes256GcmSiv::new(GenericArray::from_slice(&self.key));
+        let cipher = Aes256GcmSiv::new((&self.key).into());
+        let nonce = Nonce::from(self.nonce);
 
-        cipher.decrypt(Nonce::from_slice(&self.nonce), cipher_text)
+        cipher.decrypt(&nonce, cipher_text)
     }
 
     fn derive_key(password: &[u8], salt: &[u8]) -> [u8; KEY_LENGTH] {

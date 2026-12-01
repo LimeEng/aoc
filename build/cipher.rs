@@ -1,7 +1,4 @@
-use aes_gcm_siv::{
-    Aes256GcmSiv, KeyInit, Nonce,
-    aead::{Aead, generic_array::GenericArray},
-};
+use aes_gcm_siv::{Aes256GcmSiv, KeyInit, Nonce, aead::Aead};
 use blake3::Hasher;
 use std::{fs, path::Path};
 
@@ -21,9 +18,10 @@ pub fn decrypt_file(path: &Path, password: &str) -> Result<String, Box<dyn std::
     let ciphertext = &encrypted[SALT_LENGTH + NONCE_LENGTH..];
 
     let key = derive_key(password.as_bytes(), salt);
-    let cipher = Aes256GcmSiv::new(GenericArray::from_slice(&key));
+    let cipher = Aes256GcmSiv::new((&key).into());
+    let nonce = Nonce::from(<[u8; NONCE_LENGTH]>::try_from(nonce)?);
     let plaintext = cipher
-        .decrypt(Nonce::from_slice(nonce), ciphertext)
+        .decrypt(&nonce, ciphertext)
         .map_err(|e| format!("Decryption failed: {e}"))?;
 
     String::from_utf8(plaintext).map_err(Into::into)
