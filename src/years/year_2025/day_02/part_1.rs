@@ -11,7 +11,7 @@ pub fn solve(input: &str) -> u64 {
         .sum()
 }
 
-#[allow(clippy::trivially_copy_pass_by_ref)]
+#[expect(clippy::trivially_copy_pass_by_ref)]
 fn is_repeated_twice(n: &u64) -> bool {
     let text = n.to_string();
     let len = text.len();

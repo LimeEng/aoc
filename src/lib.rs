@@ -1,8 +1,6 @@
 //! Advent of Code solutions and tools for managing puzzle data.
 
 #![doc(html_logo_url = "https://cdn.github.emileng.se/repo/aoc/festive_ferris.svg")]
-#![allow(clippy::missing_panics_doc)]
-#![allow(clippy::missing_errors_doc)]
 
 pub mod api;
 pub mod cli;

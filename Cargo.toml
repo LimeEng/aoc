@@ -37,6 +37,8 @@ harness = false
 all = { level = "deny", priority = -1 }
 pedantic = { level = "deny", priority = -1 }
 map_unwrap_or = "allow"
+missing_errors_doc = "allow"
+missing_panics_doc = "allow"
 
 [lints.rustdoc]
 all = { level = "deny", priority = -1 }
