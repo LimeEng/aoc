@@ -90,7 +90,7 @@ mod tests {
     use super::*;
     use quickcheck_macros::quickcheck;
 
-    #[allow(clippy::needless_pass_by_value)]
+    #[expect(clippy::needless_pass_by_value)]
     #[quickcheck]
     fn identity(input: Vec<u8>, password: String) {
         let key = SaltedKey::new(&password);
@@ -104,7 +104,7 @@ mod tests {
         assert_eq!(decrypted1, decrypted2);
     }
 
-    #[allow(clippy::needless_pass_by_value)]
+    #[expect(clippy::needless_pass_by_value)]
     #[quickcheck]
     fn reuse_produces_identical_encryption(data: Vec<u8>, password: String) {
         let key1 = SaltedKey::new(&password);
@@ -117,7 +117,7 @@ mod tests {
         assert_eq!(key1, key2);
     }
 
-    #[allow(clippy::needless_pass_by_value)]
+    #[expect(clippy::needless_pass_by_value)]
     #[quickcheck]
     fn new_keys_produce_different_encryptions(data: Vec<u8>, password: String) {
         let key1 = SaltedKey::reuse_or_new(&password, None);
@@ -130,7 +130,7 @@ mod tests {
         assert_ne!(key1, key2);
     }
 
-    #[allow(clippy::needless_pass_by_value)]
+    #[expect(clippy::needless_pass_by_value)]
     #[quickcheck]
     fn reuse_preserves_decryptability(data1: Vec<u8>, data2: Vec<u8>, password: String) {
         let key1 = SaltedKey::new(&password);
@@ -146,7 +146,7 @@ mod tests {
         assert_eq!(decrypted_new, data2);
     }
 
-    #[allow(clippy::needless_pass_by_value)]
+    #[expect(clippy::needless_pass_by_value)]
     #[quickcheck]
     fn deterministic_reencryption(data: Vec<u8>, password: String) {
         let key = SaltedKey::new(&password);

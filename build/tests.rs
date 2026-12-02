@@ -11,7 +11,7 @@ fn generate_tests(tests: &[PuzzleId]) -> String {
         .iter()
         .map(|puzzle| {
             format!(
-                "#[test]\nfn test_{}_{:02}_{:02}() {{ super::run_test({}, {}, {}); }}",
+                "#[test]\nfn puzzle_{}_{:02}_{:02}() {{ super::run_test({}, {}, {}); }}",
                 puzzle.year, puzzle.day, puzzle.part, puzzle.year, puzzle.day, puzzle.part
             )
         })
