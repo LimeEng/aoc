@@ -1,4 +1,5 @@
-use crate::{PuzzleId, discovery::discover_solvers};
+use crate::discovery::discover_solvers;
+use brine::PuzzleId;
 use std::fmt::Write;
 
 pub fn generate() -> String {
@@ -19,8 +20,8 @@ pub fn solve(year: u32, day: u32, part: u32, input: &str) -> Option<String> {
         writeln!(
             code,
             "        ({}, {}, {}) => Some(format!(\"{{}}\", years::year_{}::day_{:02}::part_{}::solve(input))),",
-            solution.year, solution.day, solution.part,
-            solution.year, solution.day, solution.part
+            solution.year(), solution.day(), solution.part(),
+            solution.year(), solution.day(), solution.part()
         ).unwrap();
     }
 

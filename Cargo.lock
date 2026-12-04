@@ -115,9 +115,7 @@ dependencies = [
 name = "aoc"
 version = "0.1.0"
 dependencies = [
- "aes-gcm-siv",
  "aoc_api",
- "blake3",
  "brine",
  "clap",
  "criterion",

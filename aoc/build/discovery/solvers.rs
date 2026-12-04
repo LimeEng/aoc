@@ -1,4 +1,4 @@
-use crate::PuzzleId;
+use brine::PuzzleId;
 use walkdir::WalkDir;
 
 pub fn discover() -> Vec<PuzzleId> {
@@ -39,5 +39,5 @@ fn parse_solver(entry: &walkdir::DirEntry) -> Option<PuzzleId> {
         .parse()
         .ok()?;
 
-    Some(PuzzleId { year, day, part })
+    Some(PuzzleId::new(year, day, part))
 }
