@@ -1,13 +1,8 @@
-//! Advent of Code solutions and tools for managing puzzle data.
+//! Encrypted storage for puzzle data.
 
 #![doc(html_logo_url = "https://cdn.github.emileng.se/repo/aoc/festive_ferris.svg")]
 
-pub mod api;
-pub mod cli;
 pub mod storage;
-pub mod years;
-
-include!(concat!(env!("OUT_DIR"), "/solvers.rs"));
 
 #[derive(Clone, Debug, Eq, Hash, PartialEq)]
 pub struct PuzzleId {
@@ -28,5 +23,20 @@ impl PuzzleId {
         assert!(part == 1 || part == 2, "Invalid part");
 
         Self { year, day, part }
+    }
+
+    #[must_use]
+    pub fn year(&self) -> u32 {
+        self.year
+    }
+
+    #[must_use]
+    pub fn day(&self) -> u32 {
+        self.day
+    }
+
+    #[must_use]
+    pub fn part(&self) -> u32 {
+        self.part
     }
 }

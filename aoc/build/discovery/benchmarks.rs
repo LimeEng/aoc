@@ -1,23 +1,12 @@
 use crate::PuzzleId;
-use std::collections::HashSet;
 use walkdir::WalkDir;
 
 pub fn discover() -> Vec<PuzzleId> {
-    let mut result: Vec<_> = find_tests("tests")
-        .intersection(&find_tests("inputs"))
-        .cloned()
-        .collect();
-
-    result.sort_by_key(|id| (id.year, id.day, id.part));
-    result
-}
-
-fn find_tests(target_dir: &str) -> HashSet<PuzzleId> {
-    WalkDir::new("puzzles.enc")
+    WalkDir::new("../puzzles.enc")
         .into_iter()
         .filter_map(Result::ok)
         .filter(|e| e.file_type().is_dir())
-        .filter(|e| e.file_name().to_str() == Some(target_dir))
+        .filter(|e| e.file_name().to_str() == Some("inputs"))
         .filter_map(|e| parse_puzzle(&e))
         .collect()
 }

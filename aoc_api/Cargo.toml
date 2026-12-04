@@ -1,0 +1,15 @@
+[package]
+name = "aoc_api"
+version = "0.1.0"
+edition = "2024"
+publish = false
+repository = "https://github.com/LimeEng/aoc/"
+
+[dependencies]
+brine = { path = "../brine" }
+reqwest = { version = "0.13", features = ["blocking", "form", "json"] }
+scraper = "0.29"
+time = "0.3"
+
+[lints]
+workspace = true

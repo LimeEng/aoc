@@ -1,44 +1,14 @@
-[package]
-name = "aoc"
-version = "0.1.0"
-edition = "2024"
-publish = false
-repository = "https://github.com/LimeEng/aoc/"
-build = "build/build.rs"
+[workspace]
+resolver = "3"
 
-[dependencies]
-aes-gcm-siv = "0.12"
-blake3 = "1"
-clap = { version = "4", features = ["cargo"] }
-inquire = "0.9"
-regex = "1"
-reqwest = { version = "0.13", features = ["blocking", "form", "json"] }
-scraper = "0.29"
-serde = { version = "1", features = ["derive"] }
-time = { version = "0.3", features = ["local-offset", "macros", "serde-human-readable"] }
-toml = "1"
-walkdir = "2"
+members = ["aoc", "aoc_api", "brine"]
 
-[dev-dependencies]
-criterion = "0.8"
-quickcheck = "1"
-quickcheck_macros = "1"
-
-[build-dependencies]
-aes-gcm-siv = "0.12"
-blake3 = "1"
-walkdir = "2"
-
-[[bench]]
-name = "aoc"
-harness = false
-
-[lints.clippy]
+[workspace.lints.clippy]
 all = { level = "deny", priority = -1 }
 pedantic = { level = "deny", priority = -1 }
 map_unwrap_or = "allow"
 missing_errors_doc = "allow"
 missing_panics_doc = "allow"
 
-[lints.rustdoc]
+[workspace.lints.rustdoc]
 all = { level = "deny", priority = -1 }

@@ -1,7 +1,7 @@
 use crate::{PuzzleId, discovery::discover_benchmarks};
 
 pub fn generate() -> String {
-    println!("cargo:rerun-if-changed=puzzles.enc");
+    println!("cargo:rerun-if-changed=../puzzles.enc");
     let benchmarks = discover_benchmarks();
     generate_benchmarks(&benchmarks)
 }

@@ -1,7 +1,7 @@
 use crate::{PuzzleId, discovery::discover_tests};
 
 pub fn generate() -> String {
-    println!("cargo:rerun-if-changed=puzzles.enc");
+    println!("cargo:rerun-if-changed=../puzzles.enc");
     let tests = discover_tests();
     generate_tests(&tests)
 }

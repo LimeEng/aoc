@@ -2,11 +2,11 @@ use crate::PuzzleId;
 use walkdir::WalkDir;
 
 pub fn discover() -> Vec<PuzzleId> {
-    WalkDir::new("puzzles.enc")
+    WalkDir::new("../puzzles.enc")
         .into_iter()
         .filter_map(Result::ok)
         .filter(|e| e.file_type().is_dir())
-        .filter(|e| e.file_name().to_str() == Some("inputs"))
+        .filter(|e| e.file_name().to_str() == Some("puzzle"))
         .filter_map(|e| parse_puzzle(&e))
         .collect()
 }
