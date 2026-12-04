@@ -8,10 +8,10 @@ pub use components::{
 };
 
 /// Directory containing plaintext puzzle files
-const PUZZLES_DIR: &str = "puzzles";
+const PUZZLES_DIR: &str = concat!(env!("CARGO_MANIFEST_DIR"), "/../puzzles");
 
 /// File extension for encrypted files
 const ENC_EXTENSION: &str = "enc";
 
 /// Directory containing encrypted puzzle files
-const PUZZLES_ENC_DIR: &str = "puzzles.enc";
+const PUZZLES_ENC_DIR: &str = concat!(env!("CARGO_MANIFEST_DIR"), "/../puzzles.enc");
