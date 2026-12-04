@@ -4,7 +4,8 @@ mod components;
 pub use cipher::SaltedKey;
 pub use components::{
     Description, Puzzle, PuzzleInput, PuzzleMetadata, TestCase, decrypt_all, encrypt_all, get,
-    get_all, get_description, read_input, save_description, save_input,
+    get_all, get_description, list, list_with_descriptions, list_with_inputs, list_with_tests,
+    read_input, save_description, save_input,
 };
 
 /// Directory containing plaintext puzzle files

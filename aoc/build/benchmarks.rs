@@ -1,8 +1,8 @@
-use crate::{PuzzleId, discovery::discover_benchmarks};
+use brine::{PuzzleId, storage::list_with_inputs};
 
 pub fn generate() -> String {
     println!("cargo:rerun-if-changed=../puzzles.enc");
-    let benchmarks = discover_benchmarks();
+    let benchmarks = list_with_inputs();
     generate_benchmarks(&benchmarks)
 }
 
@@ -12,7 +12,9 @@ fn generate_benchmarks(benchmarks: &[PuzzleId]) -> String {
         .map(|puzzle| {
             format!(
                 "    bench_puzzle(c, {}, {}, {});",
-                puzzle.year, puzzle.day, puzzle.part
+                puzzle.year(),
+                puzzle.day(),
+                puzzle.part()
             )
         })
         .collect::<Vec<_>>()

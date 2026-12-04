@@ -19,8 +19,7 @@ quickcheck = "1"
 quickcheck_macros = "1"
 
 [build-dependencies]
-aes-gcm-siv = "0.12"
-blake3 = "1"
+brine = { path = "../brine" }
 walkdir = "2"
 
 [[bench]]
