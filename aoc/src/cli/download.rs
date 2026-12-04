@@ -90,7 +90,9 @@ fn download_prompt(api: &AdventOfCode, id: &PuzzleId, password: &str) -> Result<
     let prompt = api.get_puzzle(id).map_err(|e| {
         format!(
             "Failed to download puzzle {} day {:02} part {}: {e:?}",
-            id.year, id.day, id.part
+            id.year(),
+            id.day(),
+            id.part()
         )
     })?;
 
@@ -109,7 +111,9 @@ fn download_input(api: &AdventOfCode, id: &PuzzleId, password: &str) -> Result<(
     let input = api.get_input(id).map_err(|e| {
         format!(
             "Failed to download input for {} day {:02} part {}: {e:?}",
-            id.year, id.day, id.part
+            id.year(),
+            id.day(),
+            id.part()
         )
     })?;
 

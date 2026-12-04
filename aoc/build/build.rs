@@ -6,18 +6,10 @@ use std::{
 };
 
 mod benchmarks;
-mod cipher;
 mod discovery;
 mod docs;
 mod solvers;
 mod tests;
-
-#[derive(Clone, Debug, PartialEq, Eq, Hash)]
-pub struct PuzzleId {
-    pub year: u32,
-    pub day: u32,
-    pub part: u32,
-}
 
 fn main() -> io::Result<()> {
     let password = env::var("AOC_KEY").unwrap();
