@@ -1,6 +1,6 @@
 [![CI status](https://github.com/LimeEng/aoc/actions/workflows/ci.yaml/badge.svg)](https://github.com/LimeEng/aoc/actions/workflows/ci.yaml)
 
-<img src="https://cdn.github.emileng.se/repo/aoc/festive_ferris.svg" width="150" alt="Festive Ferris" align="center">
+<img src="https://cdn.emileng.se/projects/aoc/festive_ferris.svg" width="150" alt="Festive Ferris" align="center">
 
 # Advent of Code
 
