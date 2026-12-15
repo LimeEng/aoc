@@ -3,7 +3,7 @@ use crate::{
     storage::{ENC_EXTENSION, PUZZLES_DIR, PUZZLES_ENC_DIR, cipher::SaltedKey},
 };
 use serde::{Deserialize, Serialize};
-use std::{fs, io, path::Path};
+use std::{collections::HashSet, fs, io, path::Path};
 use walkdir::WalkDir;
 
 mod input;
@@ -164,7 +164,36 @@ fn decrypt_file(enc_path: &Path, password: &str) -> Result<(), Error> {
     Ok(())
 }
 
+#[must_use]
 pub fn list() -> Vec<PuzzleId> {
+    list_where(|_| true)
+}
+
+/// Puzzles that have a downloaded description (`puzzle/` directory).
+#[must_use]
+pub fn list_with_descriptions() -> Vec<PuzzleId> {
+    list_where(|dir| dir.join("puzzle").is_dir())
+}
+
+/// Puzzles that have at least one puzzle input (`inputs/` directory).
+#[must_use]
+pub fn list_with_inputs() -> Vec<PuzzleId> {
+    list_where(|dir| dir.join("inputs").is_dir())
+}
+
+/// Puzzles that have both test cases and puzzle inputs.
+#[must_use]
+pub fn list_with_tests() -> Vec<PuzzleId> {
+    let with_tests: HashSet<PuzzleId> = list_where(|dir| dir.join("tests").is_dir())
+        .into_iter()
+        .collect();
+    list_with_inputs()
+        .into_iter()
+        .filter(|id| with_tests.contains(id))
+        .collect()
+}
+
+fn list_where(predicate: impl Fn(&Path) -> bool) -> Vec<PuzzleId> {
     let puzzles_enc = Path::new(PUZZLES_ENC_DIR);
     if !puzzles_enc.exists() {
         return Vec::new();
@@ -179,6 +208,7 @@ pub fn list() -> Vec<PuzzleId> {
                 .to_str()
                 .is_some_and(|name| name.starts_with("part_"))
         })
+        .filter(|e| predicate(e.path()))
         .filter_map(|entry| {
             let path = entry.path();
             let part_dir = path.file_name()?.to_str()?;
@@ -193,6 +223,6 @@ pub fn list() -> Vec<PuzzleId> {
         })
         .collect();
 
-    puzzle_ids.sort_by_key(|id| (id.year, id.day, id.part));
+    puzzle_ids.sort_by_key(|id| (id.year(), id.day(), id.part()));
     puzzle_ids
 }

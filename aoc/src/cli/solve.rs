@@ -41,9 +41,9 @@ fn try_execute(matches: &ArgMatches) -> Result<(), String> {
     let puzzles = storage::get_all(&password).map_err(|_| "Failed to load puzzles")?;
     let filtered: Vec<_> = puzzles
         .iter()
-        .filter(|p| year.is_none_or(|y| p.id.year == y))
-        .filter(|p| day.is_none_or(|d| p.id.day == d))
-        .filter(|p| part.is_none_or(|pt| p.id.part == pt))
+        .filter(|p| year.is_none_or(|y| p.id.year() == y))
+        .filter(|p| day.is_none_or(|d| p.id.day() == d))
+        .filter(|p| part.is_none_or(|pt| p.id.part() == pt))
         .collect();
 
     let puzzle = select_one(&filtered, format_puzzle_option)
@@ -88,7 +88,7 @@ fn run_puzzle(puzzle: &storage::Puzzle) -> Result<(), String> {
 
 fn run_test(puzzle: &storage::Puzzle, description: &str, input: &str, expected: &str) {
     let start = Instant::now();
-    let solution = solve(puzzle.id.year, puzzle.id.day, puzzle.id.part, input);
+    let solution = solve(puzzle.id.year(), puzzle.id.day(), puzzle.id.part(), input);
     let elapsed = start.elapsed();
 
     match solution {
@@ -97,7 +97,9 @@ fn run_test(puzzle: &storage::Puzzle, description: &str, input: &str, expected: 
             println!("{description}");
             println!(
                 "Year: {}, Day: {:02}, Part: {}",
-                puzzle.id.year, puzzle.id.day, puzzle.id.part
+                puzzle.id.year(),
+                puzzle.id.day(),
+                puzzle.id.part()
             );
             println!("Time: {}ms", elapsed.as_millis());
             println!("Result  : {result}");
@@ -112,7 +114,9 @@ fn run_test(puzzle: &storage::Puzzle, description: &str, input: &str, expected: 
         None => {
             println!(
                 "Solution not implemented for year {}, day {:02}, part {:02}",
-                puzzle.id.year, puzzle.id.day, puzzle.id.part
+                puzzle.id.year(),
+                puzzle.id.day(),
+                puzzle.id.part()
             );
         }
     }
@@ -141,6 +145,9 @@ fn select_one<'a, T>(items: &'a [&T], format_fn: fn(&T, usize) -> String) -> Opt
 fn format_puzzle_option(puzzle: &storage::Puzzle, _: usize) -> String {
     format!(
         "{} Day {:02} Part {} - {}",
-        puzzle.id.year, puzzle.id.day, puzzle.id.part, puzzle.metadata.title
+        puzzle.id.year(),
+        puzzle.id.day(),
+        puzzle.id.part(),
+        puzzle.metadata.title
     )
 }

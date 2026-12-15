@@ -1,4 +1,6 @@
-use crate::PuzzleId;
+//! Client for the Advent of Code website.
+
+use brine::PuzzleId;
 use reqwest::{
     blocking::{Client, Response},
     header::{self, HeaderMap, HeaderValue, InvalidHeaderValue},
@@ -47,7 +49,7 @@ impl AdventOfCode {
         let puzzles = self.extract_puzzles(&html)?;
         puzzles
             .into_iter()
-            .nth(id.part.saturating_sub(1) as usize)
+            .nth(id.part().saturating_sub(1) as usize)
             .ok_or(ApiError::ParseError)
     }
 
@@ -95,7 +97,7 @@ impl AdventOfCode {
         if !is_day_unlocked(id) {
             return Err(ApiError::DayLocked);
         }
-        let params = [("level", id.part.to_string()), ("answer", solution)];
+        let params = [("level", id.part().to_string()), ("answer", solution)];
         let response = self.client.post(answer_url(id)).form(&params).send()?;
         let text = response.text()?;
         Ok(text)
@@ -107,9 +109,9 @@ fn is_day_unlocked(id: &PuzzleId) -> bool {
     let est_now = OffsetDateTime::now_utc().to_offset(est_offset);
 
     let unlock_date = Date::from_calendar_date(
-        id.year.cast_signed(),
+        id.year().cast_signed(),
         Month::December,
-        u8::try_from(id.day).unwrap(),
+        u8::try_from(id.day()).unwrap(),
     )
     .unwrap()
     .with_time(Time::MIDNIGHT)
@@ -147,7 +149,7 @@ fn user_agent() -> String {
 
 #[must_use]
 fn to_url(id: &PuzzleId) -> String {
-    format!("https://adventofcode.com/{}/day/{}", id.year, id.day)
+    format!("https://adventofcode.com/{}/day/{}", id.year(), id.day())
 }
 
 #[must_use]

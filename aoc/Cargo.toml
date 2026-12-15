@@ -1,0 +1,30 @@
+[package]
+name = "aoc"
+version = "0.1.0"
+edition = "2024"
+publish = false
+repository = "https://github.com/LimeEng/aoc/"
+build = "build/build.rs"
+
+[dependencies]
+aoc_api = { path = "../aoc_api" }
+brine = { path = "../brine" }
+clap = { version = "4", features = ["cargo"] }
+inquire = "0.9"
+regex = "1"
+
+[dev-dependencies]
+criterion = "0.8"
+quickcheck = "1"
+quickcheck_macros = "1"
+
+[build-dependencies]
+brine = { path = "../brine" }
+walkdir = "2"
+
+[[bench]]
+name = "aoc"
+harness = false
+
+[lints]
+workspace = true

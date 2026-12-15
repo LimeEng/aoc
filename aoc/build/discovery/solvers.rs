@@ -1,22 +1,22 @@
-use crate::PuzzleId;
+use brine::PuzzleId;
 use walkdir::WalkDir;
 
 pub fn discover() -> Vec<PuzzleId> {
-    WalkDir::new("puzzles.enc")
+    WalkDir::new("src/years")
+        .min_depth(3)
+        .max_depth(3)
         .into_iter()
         .filter_map(Result::ok)
-        .filter(|e| e.file_type().is_dir())
-        .filter(|e| e.file_name().to_str() == Some("puzzle"))
-        .filter_map(|e| parse_puzzle(&e))
+        .filter(|e| e.file_type().is_file())
+        .filter_map(|e| parse_solver(&e))
         .collect()
 }
 
-fn parse_puzzle(entry: &walkdir::DirEntry) -> Option<PuzzleId> {
+fn parse_solver(entry: &walkdir::DirEntry) -> Option<PuzzleId> {
     let path = entry.path();
 
     let part = path
-        .parent()?
-        .file_name()?
+        .file_stem()?
         .to_str()?
         .strip_prefix("part_")?
         .parse()
@@ -24,20 +24,20 @@ fn parse_puzzle(entry: &walkdir::DirEntry) -> Option<PuzzleId> {
 
     let day = path
         .parent()?
-        .parent()?
         .file_name()?
         .to_str()?
+        .strip_prefix("day_")?
         .parse()
         .ok()?;
 
     let year = path
         .parent()?
         .parent()?
-        .parent()?
         .file_name()?
         .to_str()?
+        .strip_prefix("year_")?
         .parse()
         .ok()?;
 
-    Some(PuzzleId { year, day, part })
+    Some(PuzzleId::new(year, day, part))
 }
